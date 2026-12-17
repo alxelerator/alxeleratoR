@@ -1,6 +1,6 @@
 Package: alxeleratoR
 Title: Accelerated phyloseq Data Analysis
-Version: 0.8.4.9200
+Version: 0.8.5.0000
 Authors@R: c(
     person("Alex", "Bossers",
            role = c("aut", "cre"),
@@ -48,6 +48,7 @@ Imports:
     parallel,
     phyloseq,
     RColorBrewer,
+    grDevices,
     reshape2,
     rstatix,
     scales,
@@ -59,4 +60,4 @@ Imports:
 Encoding: UTF-8
 ByteCompile: true
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

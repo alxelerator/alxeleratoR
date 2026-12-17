@@ -2,29 +2,26 @@
 % Please edit documentation in R/colorDistinct.R
 \name{colorDistinct}
 \alias{colorDistinct}
-\title{Generates a distinct scale of n=x elements
-based on QUAL Rcolorebrewer set
-Manually replaced a few too dominant or too dark colors with other variants}
+\title{Generates a distinct color scale of n=x elements that allows tracking in stacked bars
+Now Palette is peacefull and stays the same for the lower number when increasing n.
+Color pick based on greedy "maximally distinct" pick: each new colour is the one furthest (in perceptual distance, CIEDE2000) from every colour already chosen}
 \usage{
 colorDistinct(n, lightfirst = TRUE)
 }
 \arguments{
 \item{n}{number of desired distinct colors}
 
-\item{lightfirst}{boolean. Default TRUE.}
+\item{lightfirst}{boolean. Deprecated. We now use a fixed set of colors.}
 }
 \value{
 vector of hex colors size N
 }
 \description{
-Generates a distinct scale of n=x elements
-based on QUAL Rcolorebrewer set
-Manually replaced a few too dominant or too dark colors with other variants
+Grey reserved for other.
 }
 \note{
-Will modify this function to have repeated HUE variants of other frequently used colorschemes
-
 Updates:
+2026-12-17 Alx Complete color picker update. Too long annnoyed by dominant changing colors.
 2021-12-02 Alx update two subsequent grey colors to more blueish
 2020-03-02 Alx split bucket into functions
 2020-01-01 Alx initial checkin

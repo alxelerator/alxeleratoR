@@ -18,7 +18,9 @@ ps_plot_bar(
   logy = FALSE,
   facet_grid = NULL,
   NArm = FALSE,
-  xlab.rel = 0.5,
+  xlab.rel = 1,
+  xlab.angle = "auto",
+  xlab.vjust = NULL,
   legend = TRUE,
   useItalicRanks = TRUE,
   legend.col = 1,
@@ -32,7 +34,7 @@ ps_plot_bar(
   title.center = TRUE,
   show.other = TRUE,
   other.label = "Other",
-  other.color = "white"
+  other.color = "grey85"
 )
 }
 \arguments{
@@ -52,9 +54,9 @@ ps_plot_bar(
 
 \item{y}{what to show on y-axis (default y="Abundance")}
 
-\item{group}{metadata grouping variable to "merge_samples" phyloseq function}
+\item{group}{metadata grouping variable to merge samples on (one bar per group)}
 
-\item{group_fun}{default "mean". phyloseq merge_samples will SUM otu_table by default. Here we corrected for the Nsamples per group -> actual MEAN. All other values will result in default behaviour.}
+\item{group_fun}{"mean" (default) or "sum": how abundances of samples within a group are combined, per taxon at the plotted rank. A small caption on the plot states which was used. "median" is not supported (see warning) and falls back to "mean".}
 
 \item{logy}{transform Abundance y-scale to log10 (default FALSE)}
 
@@ -62,7 +64,11 @@ ps_plot_bar(
 
 \item{NArm}{whether or not to remove NAs in the data while agglomerating at given taxonomic rank (default NArm=FALSE)}
 
-\item{xlab.rel}{Tweaked size of x-axis labels since readability depends on N samples (default xlab.rel=0.5)}
+\item{xlab.rel}{Multiplier on the automatic x-axis label size. The base size is chosen from the number of bars (8 pt like the y-axis labels up to 80 bars, smaller beyond, never below 5.5 pt); use e.g. 1.2 to enlarge or 0.8 to shrink (default xlab.rel=1)}
+
+\item{xlab.angle}{Orientation of the x-axis labels: "auto" (default; upright and centred under the tick for up to 15 bars with short names, otherwise 270), 0 (upright, centred), 45 (diagonal), 90 (reads bottom-up) or 270 (reads top-down).}
+
+\item{xlab.vjust}{Fine-tunes how rotated (90/270) labels sit on their tick. NULL (default) uses 0.5, or 0.3 on Windows where the screen device places them about 2 px left of the tick. Lower values move 270-degree labels to the right.}
 
 \item{legend}{default TRUE. Turn off the legend if set to FALSE}
 
@@ -82,7 +88,7 @@ ps_plot_bar(
 
 \item{other.label}{label to use for the bundled non-top taxa (default "Other")}
 
-\item{other.color}{fill color for the "Other" stack (default "white")}
+\item{other.color}{fill color for the "Other" stack (default "grey85"; avoid white now bars have no outline)}
 }
 \value{
 ggplot figure
@@ -92,6 +98,10 @@ Convenience wrapper to generate tuned and sorted barplots at various taxonomic l
 }
 \note{
 Updates:
+2026-12-17 Alx Colours follow overall abundance (most abundant = colour 1, bottom of stack);
+Grouping rewritten without merge_samples (group_fun mean/sum; median dropped: stacks of medians do not sum to the total);
+Stack sorting on summed instead of mean abundance (fixes taxglom=FALSE sorting).
+Added x-labels auto position based on N and size (horizontal or vertical).
 2026-10-14 Alx add auto italic formatting Genus/Species taxonomy names.
 2026-04-22 alx added grouping of "other" taxa in top-x plots
 2022-07-01 alx added taxglom options to allow visible subtaxonomic ranks per bar.
@@ -99,8 +109,6 @@ Updates:
 2021-xx-xx alx many small tweaks. See git history.
 2020-03-02 Alx split bucket into functions
 2020-01-01 Alx initial checkin
-
-FixMe: sorting abundance of stacks when not using taxglom showing subtaxonomic ranks. Sorting is different.
 }
 \author{
 Alex Bossers \email{a.bossers@uu.nl}

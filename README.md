@@ -46,7 +46,7 @@ alxinit() | Set some convenient environmental variables and load a clean publica
 cal_log1p_score() | Calculate recalibration matrix for heatmaps. Apply transformation function of log avoiding 0 (1p).
 cal_z_score() | Calculate recalibration matrix for heatmaps. Apply transformation function Z score is difference to mean divided by sd.
 clr_transform() | Apply the centered log-ratio transformation on a relative abundance matrix. Species in columns and samples in rows. Defined as log^base( x / geometric_mean(rowx) ).
-colorDistinct() | Generates a distinct scale of n=x elements based on QUAL RColorBrewer set. Manually replaced a few too dominant or too dark colors with other variants.
+colorDistinct() | Generates a distinct scale of n=x elements based on a greedy pick algorithm (60 colros) with overly bright colors skipped. Can handle more then 60 if needed.
 countTaxrankNAs() | Counts the number of NAs in the taxonomy table per taxonomic rank.
 ggrare2() | Rarefaction curve from phyloseq, ggplot styled with custom step-size and incl standard error.
 hdisp() | Multiple tests for homogeneity of dispersions (vegan::betadisper)

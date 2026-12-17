@@ -1,3 +1,12 @@
+# alxeleratoR 0.8.5.0000 (2026-12-17)
+
+* Finally fixed the annoying shifting and over dominant colorscales in the stacked barplots.
+* Improved the layout and looks of ps_plot_bar
+  + Colours follow overall abundance (most abundant = colour 1, bottom of stack);
+  + Grouping rewritten without merge_samples (group_fun mean/sum; median dropped: stacks of medians do not sum to the total);
+  + Stack sorting on summed instead of mean abundance (fixes taxglom=FALSE sorting).
+  + Added x-labels auto position based on N and size (horizontal or vertical).
+  
 # alxeleratoR 0.8.4.9200 (2026-10-14)
 
 * Added automatic italic formatting of species and genus names. Override can turn this off. 
