@@ -70,6 +70,7 @@ sample_sum_plot() | Make a (coloured) ggplot of sample sums per sample ordered d
 SaveVariousPlots() | Saves ggplot plots with reasonable defaults in png and svg (png has explicit white background (transparency off))
 short.tn() | Shorten too long temp OTU names from provided vector.
 shortASVs() | Move ASV sequence as sequence_name into the phyloseq refseq slot. Also shorten the taxa names to hashed sequences or ASV0001 etc
+showPalettes() | shows the built-in colour palettes of colorDistinct()
 simper.pretty2() | Perform SIMPER and return pretty output using phyloseq (debugged).
 tax_glom2() | Agglomerate taxa using dplyr optimised tax_glom function from phyloseq.
 taxa_resolve_NAs() | Replace any NAs in taxonomy_table (phyloseq) with known higher level taxonomic data adding tax level k__ p__ f__ g__ etc

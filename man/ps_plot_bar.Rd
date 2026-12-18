@@ -34,7 +34,8 @@ ps_plot_bar(
   title.center = TRUE,
   show.other = TRUE,
   other.label = "Other",
-  other.color = "grey85"
+  other.color = "grey85",
+  palette = "distinct"
 )
 }
 \arguments{
@@ -89,6 +90,8 @@ ps_plot_bar(
 \item{other.label}{label to use for the bundled non-top taxa (default "Other")}
 
 \item{other.color}{fill color for the "Other" stack (default "grey85"; avoid white now bars have no outline)}
+
+\item{palette}{colour palette passed to colorDistinct(): "distinct" (default), "muted", "paired", "shades", a vector of colours, or names and colours combined, e.g. c("paired", "#8DD3C7", "#35978F"). Colour 1 goes to the most abundant taxon.}
 }
 \value{
 ggplot figure
@@ -98,10 +101,10 @@ Convenience wrapper to generate tuned and sorted barplots at various taxonomic l
 }
 \note{
 Updates:
-2026-12-17 Alx Colours follow overall abundance (most abundant = colour 1, bottom of stack);
-Grouping rewritten without merge_samples (group_fun mean/sum; median dropped: stacks of medians do not sum to the total);
-Stack sorting on summed instead of mean abundance (fixes taxglom=FALSE sorting).
-Added x-labels auto position based on N and size (horizontal or vertical).
+2026-12-18 Alx palette argument passed to colorDistinct (distinct/muted/paired/shades/custom).
+2026-12-17 Alx colours follow overall abundance (most abundant = colour 1, bottom of stack);
+grouping rewritten without merge_samples (group_fun mean/sum; median dropped: stacks of medians do not sum to the total);
+stack sorting on summed instead of mean abundance (fixes taxglom=FALSE sorting).
 2026-10-14 Alx add auto italic formatting Genus/Species taxonomy names.
 2026-04-22 alx added grouping of "other" taxa in top-x plots
 2022-07-01 alx added taxglom options to allow visible subtaxonomic ranks per bar.
@@ -109,6 +112,30 @@ Added x-labels auto position based on N and size (horizontal or vertical).
 2021-xx-xx alx many small tweaks. See git history.
 2020-03-02 Alx split bucket into functions
 2020-01-01 Alx initial checkin
+}
+\examples{
+\donttest{
+library(phyloseq)
+data(GlobalPatterns)
+# relative abundance (\%) per sample
+ps <- transform_sample_counts(GlobalPatterns, function(x) 100 * x / sum(x))
+
+# top 10 phyla per sample, rest bundled as "Other"
+ps_plot_bar(ps, taxrank = "Phylum", top = 10)
+
+# one bar per sample type (mean of its samples), Paired colours;
+# with few bars the x labels are set upright automatically
+ps_plot_bar(ps, taxrank = "Phylum", top = 10, group = "SampleType",
+            palette = "paired", title = "Top 10 phyla per sample type")
+
+# top 16 families, Paired extended with four colours of your own
+ps_plot_bar(ps, taxrank = "Family", top = 16,
+            palette = c("paired", "#8DD3C7", "#35978F", "#BC80BD", "#FCCDE5"))
+}
+
+}
+\seealso{
+\code{\link{colorDistinct}}, \code{\link{showPalettes}}
 }
 \author{
 Alex Bossers \email{a.bossers@uu.nl}

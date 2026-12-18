@@ -1,6 +1,6 @@
 Package: alxeleratoR
 Title: Accelerated phyloseq Data Analysis
-Version: 0.8.5.0000
+Version: 0.8.5.1000
 Authors@R: c(
     person("Alex", "Bossers",
            role = c("aut", "cre"),
@@ -32,14 +32,14 @@ License: GPL (>= 3) + file LICENSE
 URL: https://github.com/alxelerator/alxeleratoR
 BugReports: https://github.com/alxelerator/alxeleratoR/issues
 Depends:
-    R (>= 4.0.0)
+    R (>= 4.1.0)
 Imports:
     Biostrings,
     cluster,
     cowplot,
-    dplyr,
+    dplyr (>= 1.1.0),
     foreach,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     ggtext,
     sankey,
     lubridate,
@@ -49,6 +49,7 @@ Imports:
     phyloseq,
     RColorBrewer,
     grDevices,
+    graphics,
     reshape2,
     rstatix,
     scales,

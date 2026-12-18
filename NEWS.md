@@ -1,3 +1,8 @@
+# alxeleratoR 0.8.5.1000 (2026-12-18)
+
+* colorDistinct(): now has multiple color palettes and these can be easily extended. Example in doc.
+* ps_plot_bar(): compatible with the new color palettes options.
+
 # alxeleratoR 0.8.5.0000 (2026-12-17)
 
 * Finally fixed the annoying shifting and over dominant colorscales in the stacked barplots.

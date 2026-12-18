@@ -6,12 +6,14 @@
 Now Palette is peacefull and stays the same for the lower number when increasing n.
 Color pick based on greedy "maximally distinct" pick: each new colour is the one furthest (in perceptual distance, CIEDE2000) from every colour already chosen}
 \usage{
-colorDistinct(n, lightfirst = TRUE)
+colorDistinct(n, lightfirst = TRUE, palette = "distinct")
 }
 \arguments{
 \item{n}{number of desired distinct colors}
 
-\item{lightfirst}{boolean. Deprecated. We now use a fixed set of colors.}
+\item{lightfirst}{boolean. Default TRUE. (No longer used; kept so older calls keep working.)}
+
+\item{palette}{which base palette: "distinct" (default, 40), "muted" (60), "paired" (RColorBrewer Paired, 12) or "shades" (6 families x 4 shades, 24). May also be a vector mixing palette names and colours, used in that order, e.g. c("paired", "#8DD3C7", "#35978F") or c("paired", "distinct"); duplicate colours are dropped. Beyond the base length, darker and lighter copies are appended.}
 }
 \value{
 vector of hex colors size N
@@ -21,10 +23,43 @@ Grey reserved for other.
 }
 \note{
 Updates:
+2026-12-18 Alx palette option: distinct / muted / paired / shades / custom vector; names and colours can be combined.
 2026-12-17 Alx Complete color picker update. Too long annnoyed by dominant changing colors.
 2021-12-02 Alx update two subsequent grey colors to more blueish
 2020-03-02 Alx split bucket into functions
 2020-01-01 Alx initial checkin
+}
+\section{Palettes}{
+
+\if{html}{\figure{colorDistinct_palettes.png}{options: width=800 alt="The four built-in palettes"}}
+\if{latex}{\figure{colorDistinct_palettes.png}{options: width=6in}}
+Draw them yourself with \code{showPalettes()}.
+}
+
+\examples{
+# first 5 colours of the default palette ("distinct")
+colorDistinct(5)
+
+# asking for more never changes the first ones
+identical(colorDistinct(5), colorDistinct(10)[1:5])
+
+# RColorBrewer Paired; beyond 12, darker copies are added (with a message)
+colorDistinct(16, palette = "paired")
+
+# Paired extended with your own colours, or with a second palette
+colorDistinct(16, palette = c("paired", "#8DD3C7", "#35978F", "#BC80BD", "#FCCDE5"))
+colorDistinct(20, palette = c("paired", "distinct"))
+
+# named vector for scale_fill_manual(), most abundant taxon first
+taxa <- c("blaTEM", "aph(3'')-Ib", "aph(6)-Id")
+setNames(colorDistinct(length(taxa)), taxa)
+
+# see all built-in palettes
+showPalettes()
+
+}
+\seealso{
+\code{\link{showPalettes}}, \code{\link{ps_plot_bar}}
 }
 \author{
 Alex Bossers \email{a.bossers@uu.nl}
